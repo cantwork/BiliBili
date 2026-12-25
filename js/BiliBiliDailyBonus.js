@@ -277,6 +277,9 @@ async function getQrcode() {
 	body.sign = generateSign(body)
 	const myRequest = {
 		url: "https://passport.bilibili.com/x/passport-tv-login/qrcode/auth_code",
+		headers: {
+			"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+		},
 		body: $.queryStr(body)
 	}
 	return await $.fetch(myRequest).then(response => {
@@ -284,7 +287,7 @@ async function getQrcode() {
 			const body = $.toObj(response.body)
 			if (body.code === 0 && body.message === "OK") {
 				let media_url = `https://tool.lu/qrcode/basic.html?text=https://passport.bilibili.com/x/passport-tv-login/h5/qrcode/auth?auth_code=${body.data.auth_code}&mobi_app=iphone`
-				$.msg($.name + "扫码", "使用客户端扫描以下二维码", "请20s内完成扫码,长按推送可放大二维码图片", { 'open-url': media_url, 'media-url': media_url })
+				$.msg($.name + "扫码", "使用客户端扫描二维码", "请20s内完成扫码,长按推送放大二维码或点击推送跳转网页获取二维码", { 'open-url': media_url, 'media-url': media_url })
 				$.log("二维码已生成，如在通知中获取图片失败，请20s内使用浏览器打开以下地址\n" + `${media_url}`)
 				return body.data.auth_code
 			} else {
@@ -1003,7 +1006,7 @@ async function vipPrivilege(type) {
 				$.log("- 领取大会员每月福利失败")
 				$.log("- 原因 " + body?.message)
 				if (type === 1) {
-					$.msg("年度大会员月度福利", "B币券领取失败", "原因为: " + body?.message)
+					$.msg("年度大会员月度福利", "B币券领取失败", "原因: " + body?.message)
 				}
 				return false
 				//其他福利没什么用,失败也无需单独通知
