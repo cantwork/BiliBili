@@ -39,12 +39,12 @@ def remove_object_property(source: str, key: str) -> str:
             if quote:
                 if escaped:
                     escaped = False
-                elif char == "\\\\":
+                elif char == "\\":
                     escaped = True
                 elif char == quote:
                     quote = None
                 continue
-            if char in ("'", '"', "`"):
+            if char in ("'", '"') or char == chr(96):
                 quote = char
             elif char == "{":
                 depth += 1
@@ -66,7 +66,7 @@ def remove_object_property(source: str, key: str) -> str:
 js_path = ROOT / "js/BiliBili.Modified.response.js"
 if js_path.exists():
     source = js_path.read_text(encoding="utf-8")
-    source, count = re.subn(
+    source = re.sub(
         r'case "x/resource/show/skin":\s*// 皮肤页[\s\S]*?body\.data = data;\s*break;\s*',
         "",
         source,
@@ -81,4 +81,4 @@ if db_path.exists():
     database = json.loads(db_path.read_text(encoding="utf-8"))
     database.get("Settings", {}).pop("Skin", None)
     database.get("Configs", {}).pop("Skin", None)
-    db_path.write_text(json.dumps(database, ensure_ascii=False, indent="\\t") + "\\n", encoding="utf-8")
+    db_path.write_text(json.dumps(database, ensure_ascii=False, indent="\t") + "\n", encoding="utf-8")
