@@ -1,48 +1,43 @@
-# BiliBili Daily Bonus AND BiliBili Modified
-B站每日签到 主要功能如下（抄了一下BiliTool的介绍文本）:
-- **支持Surge、Loon、QX(理论支持)**
-- **打开app自动更新cookie(经常失效，B站经常抽风)、扫码登录**
-- **每日获取满额升级经验（登录、投币、点赞、分享视频）（投币随机给关注的UP）**
-- **直播中心银瓜子兑换为硬币**
-- **每月领取大会员赠送的 5 张 B 币券和福利（忘记或者不领就浪费了哦）**
-- **目前B站不在允许给自己充电，可寻找长期大会员拥有者相互帮助**
-- **大会员大积分任务**
+# BiliBili（Loon 专用）
 
----
+这是基于 [ClydeTime/BiliBili](https://github.com/ClydeTime/BiliBili) 修改的个人分支，仅保留 **Loon** 配置。已移除 Surge、Quantumult X（QX）适配，以及皮肤/加载动画相关功能。
 
-B站皮肤 需配合boxjs使用(受脚本大小影响,爱好者可提供皮肤名,酌情考虑添加)
+## 功能模块
 
-已支持切换的皮肤列表:
-- 初音未来-日版
-- 初音未来-夜版
-- 良辰美景·不问天
-- EveOneCat2
-- 有栖mana
-- 嘉然个性装扮2.0
-- 萌节六周年装扮
-- 眠眠兔
-- 提摩西小队第二弹
-- 灰原哀
-- 铃芽之旅
-- 有兽焉
-- 樱花未来
-- JDG坚定信仰
-- 奶蓝梦境
-- 领结猫
-- 幻想乡的日常 第1弹
-- 乐正绫八周年生日纪念
-- 恬豆发芽了
-- 生日快乐
-- 仓鼠松鼠
-- 大耳狗 甜品时刻
-- 愿望成真 生日快乐2
-- 小猫咪金的没烦恼(本人最爱)
-- 章章梦工厂
-- 星光六角螈
-- 脑洞波系列主题装扮-贝拉
-- 蜜桃猫情侣篇
+| 模块 | 作用 |
+| --- | --- |
+| **BiliBiliDailyBonus** | 每日任务、Cookie 获取；可选大会员积分任务。此分支已按个人使用习惯跳过普通观看任务和自动投币。 |
+| **BiliBiliCatchCookie** | 获取共享 Cookie。 |
+| **BiliBili.Modified** | 修改个人账户信息及大会员相关响应展示；不包含皮肤功能。 |
+| **BiliBili.Series** | 搜索、动态内容优化及广告过滤等规则。 |
 
----
+各模块按需安装，不需要全部启用。
 
-## 为方便用户发表建议，反馈BUG等，已建立tg群组
-Telegram讨论组:[BiliBiliDailyBonus Chat](https://t.me/BiliDailyBonusChat)
+## 在 Loon 中安装
+
+在 Loon 的插件管理中添加以下链接：
+
+- [每日任务与 Cookie](https://raw.githubusercontent.com/cantwork/BiliBili/main/modules/BiliBiliDailyBonus.plugin)
+- [共享 Cookie 获取](https://raw.githubusercontent.com/cantwork/BiliBili/main/modules/BiliBiliCatchCookie.plugin)
+- [账户与会员信息修改](https://raw.githubusercontent.com/cantwork/BiliBili/main/modules/BiliBili.Modified.plugin)
+- [搜索、动态优化与广告过滤](https://raw.githubusercontent.com/cantwork/BiliBili/main/modules/BiliBili.Series.plugin)
+
+启用需要响应脚本的模块时，按 Loon 提示配置 HTTPS 解密，并将对应域名加入 MITM。各插件所需域名已写在插件文件的 MITM 段中。
+
+## 每日任务设置
+
+每日任务模块默认在每天 07:30 执行。可在 Loon 插件参数中调整执行时间，以及 APP Cookie、扫码 Cookie 和大会员积分任务开关。
+
+- APP Cookie 与扫码 Cookie 两种获取方式不要同时启用。
+- BoxJS 可用于调整每日任务的投币次数等脚本参数（本分支默认不执行自动投币）。
+- 普通观看任务和自动投币调用已在本分支跳过；上游更新后会由同步脚本继续应用这些本地调整。
+
+## 上游同步与本地修改
+
+- 上游仓库：[ClydeTime/BiliBili](https://github.com/ClydeTime/BiliBili)
+- 本仓库通过 GitHub Actions 定期合并上游更新，并在合并后重新应用本分支的清理规则。
+- 冲突时优先保留本地版本；同一代码区块发生冲突时，可能需要人工检查上游的新功能是否值得移植。
+
+## 说明
+
+这是个人维护的 Loon 分支，功能和参数以仓库当前插件、脚本为准。上游说明、旧皮肤列表以及 Surge/QX 的使用说明不适用于本分支。
