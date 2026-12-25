@@ -36,7 +36,17 @@ jobs:
           if git merge-base --is-ancestor upstream/main HEAD; then
             echo "Already up to date."
           else
-            git merge --no-edit -X ours upstream/main
+            if ! git merge --no-edit -X ours upstream/main; then
+              # Resolve upstream re-additions of deliberately removed Surge/QX files.
+              conflicts=$(git diff --name-only --diff-filter=U)
+              for path in $conflicts; do
+                case "$path" in
+                  *.sgmodule|*.snippet) git rm -f -- "$path" ;;
+                  *) echo "Unexpected merge conflict: $path"; exit 1 ;;
+                esac
+              done
+              git commit --no-edit
+            fi
           fi
 
       - name: Apply fork-specific cleanup
